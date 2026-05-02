@@ -1414,6 +1414,12 @@ class LayoutBuilder {
 		}
 
 		line.lastLineInParagraph = textNode._inlines.length === 0;
+		if (textNode.ioradOnBeforeRender) {
+			line.ioradOnBeforeRender = textNode.ioradOnBeforeRender;
+		}
+		if (textNode.ioradOnAfterRender) {
+			line.ioradOnAfterRender = textNode.ioradOnAfterRender;
+		}
 
 		return line;
 	}

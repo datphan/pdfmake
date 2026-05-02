@@ -62,6 +62,11 @@ class Renderer {
 			let page = pages[i];
 			for (let ii = 0, il = page.items.length; ii < il; ii++) {
 				let item = page.items[ii];
+				
+				let node = item.item;
+				if (node && node.ioradOnBeforeRender) {
+					node = node.ioradOnBeforeRender(this.pdfDocument, node, i, ii);
+				}
 				switch (item.type) {
 					case 'vector':
 						this.renderVector(item.item);
@@ -90,6 +95,9 @@ class Renderer {
 					case 'endVerticalAlignment':
 						this.endVerticalAlignment(item.item);
 						break;
+				}
+				if (node && node.ioradOnAfterRender) {
+					node.ioradOnAfterRender(this.pdfDocument, node, i, ii);
 				}
 				renderedItems++;
 				if (this.progressCallback) {

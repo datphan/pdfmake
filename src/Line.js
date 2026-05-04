@@ -27,6 +27,12 @@ class Line {
 		if (inline.lineEnd) {
 			this.newLineForced = true;
 		}
+		if (inline.ioradOnBeforeRender) {
+			inline.ioradOnBeforeRender = inline.ioradOnBeforeRender
+		}
+		if (inline.ioradOnAfterRender) {
+			inline.ioradOnAfterRender = inline.ioradOnAfterRender
+		}
 	}
 
 	/**
